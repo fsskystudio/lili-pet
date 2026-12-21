@@ -12,7 +12,7 @@ use serde::Serialize;
 use tauri::menu::{
     CheckMenuItemBuilder, Menu, MenuBuilder, MenuItemBuilder, PredefinedMenuItem, SubmenuBuilder,
 };
-use tauri::tray::{MouseButton, MouseButtonState, TrayIconBuilder, TrayIconEvent};
+use tauri::tray::{MouseButton, TrayIconBuilder, TrayIconEvent};
 use tauri::{AppHandle, Emitter, LogicalPosition, LogicalSize, Manager, State};
 
 /// Full illustration canvas (pixels). The window is resized to `canvas * scale`.
@@ -327,7 +327,6 @@ fn build_tray(_app: &mut tauri::App, handle: &AppHandle, initial: &PetSettings) 
             // double-click the tray icon -> bring the pet back to front
             if let TrayIconEvent::DoubleClick {
                 button: MouseButton::Left,
-                button_state: MouseButtonState::Up,
                 ..
             } = event
             {
@@ -365,7 +364,8 @@ fn handle_menu(app: &AppHandle, id: &str) {
         "toggle-autostart" => {
             let want = {
                 let state = app.state::<AppState>();
-                !state.settings.lock().unwrap().autostart
+                let s = state.settings.lock().unwrap();
+                !s.autostart
             };
             let _ok = autostart::set_enabled(want);
             // read back the real registry state so the menu never lies
