@@ -1,0 +1,33 @@
+name: Build Windows Desktop Pets
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build ${{ matrix.pet }}
+    runs-on: windows-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        pet: [lili-pet-rigged, lili-pet-bongo]
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Build ${{ matrix.pet }}
+        uses: ./.github/actions/build-pet
+        with:
+          subdir: ${{ matrix.pet }}
+
+      - name: Upload ${{ matrix.pet }} artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.pet }}-windows
+          path: out/${{ matrix.pet }}/*
+          if-no-files-found: error
