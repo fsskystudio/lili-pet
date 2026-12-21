@@ -1,22 +1,25 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "LiliPet",
-  "version": "0.1.0",
-  "identifier": "com.fsskystudio.lilipet",
+  "productName": "LiliKey",
+  "version": "1.0.0",
+  "identifier": "com.fsskystudio.lilikey",
   "build": {
-    "frontendDist": "../src"
+    "beforeDevCommand": "npm run dev",
+    "devUrl": "http://localhost:1420",
+    "beforeBuildCommand": "npm run build",
+    "frontendDist": "../dist"
   },
   "app": {
     "withGlobalTauri": true,
     "windows": [
       {
         "label": "main",
-        "title": "狸哩桌宠 · Lili Pet",
-        "width": 543,
-        "height": 724,
-        "minWidth": 271,
-        "minHeight": 362,
-        "resizable": false,
+        "title": "LiliKey · 狸哩悬浮键盘",
+        "width": 820,
+        "height": 320,
+        "minWidth": 492,
+        "minHeight": 192,
+        "resizable": true,
         "maximizable": false,
         "minimizable": false,
         "decorations": false,
@@ -37,9 +40,9 @@
   "bundle": {
     "active": true,
     "targets": ["nsis"],
-    "category": "Entertainment",
-    "shortDescription": "狸哩原画关节版桌面宠",
-    "longDescription": "Lili Pet —— 狸哩原画零走形站姿关节版 Windows 桌面宠：会呼吸、会摇尾巴、会跟着你敲键盘抬手的狸哩。",
+    "category": "Utility",
+    "shortDescription": "狸哩磨砂玻璃悬浮键盘",
+    "longDescription": "LiliKey —— 狸哩磨砂玻璃桌面悬浮键盘：机械键盘为主体，实时按键 / 鼠标高亮，内置机械轴音效合成器，75% / 60% / 游戏三种布局。",
     "icon": [
       "icons/32x32.png",
       "icons/128x128.png",

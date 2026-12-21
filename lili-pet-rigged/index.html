@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LiliKey · 狸哩悬浮键盘</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <div id="app" data-mode="75" data-skin="full" data-sound="thock">
+      <div id="chassis" data-drag>
+        <div class="chassis-sheen" aria-hidden="true"></div>
+
+        <!-- Lili artwork layer (behind the keycaps) -->
+        <div id="art" aria-hidden="true">
+          <div class="art-glow"></div>
+          <div class="art-img"></div>
+          <div class="art-fade"></div>
+        </div>
+
+        <div id="hover-hint" data-drag aria-hidden="true"><span></span><span></span><span></span></div>
+
+        <!-- Slim hover-only top control bar -->
+        <header id="topbar" data-drag>
+          <div class="brand" data-drag>
+            <span class="brand-orb"></span>
+            <span class="brand-name">LiliKey</span>
+            <span class="brand-ver">1.0</span>
+          </div>
+
+          <div class="seg" id="mode-seg" role="tablist" aria-label="键盘布局">
+            <button type="button" data-mode="75" class="on">75%</button>
+            <button type="button" data-mode="60">60%</button>
+            <button type="button" data-mode="game">游戏</button>
+          </div>
+
+          <div class="bar-spacer" data-drag></div>
+
+          <div id="kps-badge" class="kps-badge" title="实时 KPS / 累计按键数">
+            <span class="kps-pulse"></span><b id="kps-val">0</b><span class="unit">KPS</span>
+            <i></i><b id="keys-val">0</b><span class="unit">键</span>
+          </div>
+
+          <div class="bar-actions">
+            <button type="button" id="btn-sound" class="bar-btn on" title="机械轴音效">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>
+            </button>
+            <button type="button" id="btn-lock" class="bar-btn" title="穿透锁定（Ctrl+Alt+L 解锁）">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+            </button>
+            <button type="button" id="btn-pin" class="bar-btn on" title="窗口置顶">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 17v5"/><path d="M9 10.8V4h6v6.8l2.2 3.2H6.8L9 10.8Z"/></svg>
+            </button>
+            <button type="button" id="btn-settings" class="bar-btn" title="皮肤与设置">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1.11-1.55 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.7 1.7 0 0 0 .34-1.87 1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09a1.7 1.7 0 0 0 1.55-1.11 1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.7 1.7 0 0 0 1.87.34h.09a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.55 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87v.09a1.7 1.7 0 0 0 1.55 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.55 1Z"/></svg>
+            </button>
+          </div>
+        </header>
+
+        <!-- Keyboard stage -->
+        <main id="stage">
+          <section id="keyboard-wrap" aria-label="狸哩悬浮键盘">
+            <div id="keyboard"></div>
+          </section>
+
+          <section id="mouse-wrap" aria-label="鼠标实时按键">
+            <div id="mouse-widget">
+              <div class="mouse-body">
+                <div class="m-btn m-left" data-mouse="left"><span>LMB</span></div>
+                <div class="m-btn m-right" data-mouse="right"><span>RMB</span></div>
+                <div class="m-wheel" data-mouse="wheel"><i></i></div>
+                <div class="m-palm">
+                  <span class="m-wheel-label">WHEEL</span>
+                  <span class="m-brand">LILI · MOUSE</span>
+                </div>
+              </div>
+              <div class="m-side m-s4" data-mouse="x1"><b>S4</b><em>SIDE</em></div>
+              <div class="m-side m-s5" data-mouse="x2"><b>S5</b><em>SIDE</em></div>
+            </div>
+          </section>
+        </main>
+
+        <div id="toast" class="toast" aria-live="polite"></div>
+
+        <!-- Settings popover (frosted glass) -->
+        <aside id="panel" aria-label="LiliKey 设置">
+          <div class="p-row">
+            <span class="p-label">皮肤</span>
+            <div class="chips" id="skin-chips">
+              <button type="button" class="chip on" data-skin="full">狸哩立绘</button>
+              <button type="button" class="chip" data-skin="desk">趴桌狸哩</button>
+              <button type="button" class="chip" data-skin="glass">纯磨砂极简</button>
+            </div>
+          </div>
+          <div class="p-row">
+            <span class="p-label">狸色</span>
+            <div class="swatches" id="accent-swatches">
+              <button type="button" class="swatch on" data-accent="lili" style="background:#9b72ff" title="狸紫"></button>
+              <button type="button" class="swatch" data-accent="eye" style="background:#b565ff" title="瞳紫"></button>
+              <button type="button" class="swatch" data-accent="fin" style="background:#5aa8ff" title="鳍蓝"></button>
+              <button type="button" class="swatch" data-accent="coral" style="background:#ff7d8f" title="珊瑚"></button>
+              <button type="button" class="swatch" data-accent="mint" style="background:#56e3bd" title="薄荷"></button>
+              <span class="swatch-name" id="accent-name">狸紫</span>
+            </div>
+          </div>
+          <div class="p-row">
+            <span class="p-label">透明度</span>
+            <input type="range" id="opacity-range" min="30" max="100" step="1" value="100" />
+            <span class="p-val" id="opacity-val">100%</span>
+          </div>
+          <div class="p-row">
+            <span class="p-label">尺寸</span>
+            <input type="range" id="scale-range" min="60" max="140" step="5" value="100" />
+            <span class="p-val" id="scale-val">100%</span>
+          </div>
+          <div class="p-row">
+            <span class="p-label">音效</span>
+            <div class="chips" id="sound-chips">
+              <button type="button" class="chip" data-sound="off">静音</button>
+              <button type="button" class="chip on" data-sound="thock">麻将音</button>
+              <button type="button" class="chip" data-sound="clicky">青轴</button>
+              <button type="button" class="chip" data-sound="tactile">茶轴</button>
+            </div>
+          </div>
+          <div class="p-row">
+            <span class="p-label">音量</span>
+            <input type="range" id="volume-range" min="0" max="100" step="1" value="55" />
+            <span class="p-val" id="volume-val">55%</span>
+          </div>
+          <div class="p-row">
+            <span class="p-label">开关</span>
+            <div class="toggles" id="toggle-chips">
+              <button type="button" class="chip on" data-toggle="showKps">按键统计</button>
+              <button type="button" class="chip" data-toggle="lock">穿透锁定</button>
+              <button type="button" class="chip on" data-toggle="pin">窗口置顶</button>
+              <button type="button" class="chip" data-toggle="autostart">开机自启</button>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

@@ -1,130 +1,106 @@
-# 狸哩桌宠 · Lili Pet（版本 1 · 原画零走形站姿关节版）
+# LiliKey · 狸哩磨砂玻璃悬浮键盘（Windows）
 
-把 Ryne 的狸哩原画（1086×1448 白底插画）拆成 **7 块原画级关节图层**，用 **Tauri 2** 做成一个 Windows 透明置顶桌面宠。
-原画像素零重绘、零走形：所有图层共用同一张 1086×1448 画布，按关节 `transform-origin` 绕轴转动。
+> 机械键盘是主角，狸哩是灵魂 ⌨️🐋
 
-![preview](docs/preview.png)
+LiliKey 是一个基于 **Tauri 2** 的 Windows 桌面悬浮键盘叠加层：透明无边框、永远置顶、可拖动、可一键穿透锁定（打游戏不误触）。全局低级键盘 / 鼠标钩子实时点亮键帽并合成机械轴音效，内置 75% / 60% / 游戏三种布局与三套磨砂玻璃皮肤。
 
-## ✨ 特性
+## 功能特性
 
-| 模块 | 说明 |
+- **三种布局**（悬停顶部细控制条切换）
+  - **75% 完整键盘**（默认）：Esc + F1–F12 + Del、数字行 + Backspace、QWERTY + Tab / Enter / Shift、空格 + 修饰键 + 方向键
+  - **60% 精简键盘**：经典 61 键紧凑布局
+  - **游戏模式（FPS / Valorant）**：左侧左手键区（Esc、1–5、Tab、Q W E R、Shift、A S D F G、Ctrl、Alt、Space）+ 右侧**磨砂鼠标面板**，实时点亮 LMB / RMB / 滚轮 / Side 4 / Side 5
+- **狸哩视觉皮肤**
+  - 深色磨砂玻璃机身（`backdrop-filter: blur(24px)`、1px 玻璃描边、顶部高光、敲击时机身泛起狸色柔光）
+  - 三套皮肤：**狸哩立绘**（`lili-full.png` 全身立绘）、**趴桌狸哩**（`lili-bongo-idle.png`）、**纯磨砂极简**
+  - 五款「狸色」：狸紫 `#9b72ff`（默认）、瞳紫、鳍蓝、珊瑚、薄荷
+  - 透明度 30%–100%、尺寸 60%–140%（以底部中心为锚点缩放）
+- **实时按键动画**
+  - 按下立刻亮起：狸色发光、键帽 2px 物理下压、柔和涟漪扩散
+  - 双击/长按自动去重（按住不重复计数），漏掉抬键 6.5 秒自动复位
+- **Web Audio 机械轴音效合成器**（零外部 MP3、零延迟）
+  - `静音` / `麻将音 (Thock)` / `青轴 (Clicky)` / `茶轴 (Tactile)` + 音量滑块，支持按下 / 抬起两种音色
+- **KPS / 按键计数**：顶部细控制条的实时 KPS + 累计按键徽章（可在设置面板隐藏）
+- **系统托盘**（狸哩头像图标）
+  - 显示 / 隐藏悬浮键盘（左键双击托盘图标同样切换）
+  - **穿透锁定（游戏不误触）**——锁定后鼠标点击完全穿透到下面的游戏 / 窗口；按 `Ctrl+Alt+L` 或托盘菜单解锁
+  - 窗口置顶
+  - 开机自启（`HKCU\Software\Microsoft\Windows\CurrentVersion\Run`，值名 `LiliKey`，无需管理员）
+  - 退出 LiliKey
+- **窗口**：透明、无边框、置顶、不占任务栏、默认 `820×320`（可缩放 / 可手动拉伸自适应），首次启动居中停在任务栏上方；按住顶部细控制条或键盘背景即可拖动
+
+## 快捷键与交互
+
+| 操作 | 效果 |
 | --- | --- |
-| 🪟 窗口 | 透明、无边框、始终置顶、不占任务栏（`decorations:false` / `transparent:true` / `alwaysOnTop:true` / `skipTaskbar:true`），左键按住任意处即可拖动 |
-| 🫁 待机 | 呼吸起伏（身体绕脚底微拉伸，头/手臂/鳍耳/尾巴同步上浮）、尾巴左右轻摆、鳍耳随机轻抖、头部微晃 |
-| ⌨️ 打字反应 | Windows 低级键盘钩子 `WH_KEYBOARD_LL`（独立线程 + 消息循环，永远 `CallNextHookEx`，不拦截、不延迟任何按键）：左半区按键 → `arm_left` 抬手轻敲，右半区 → `arm_right`，Space / Enter → 双手同时抬手 + 尾巴开心摆一下 + 小点头 |
-| 🎹 磨砂玻璃小键盘 | 脚前悬浮一块半透明磨砂玻璃迷你键盘，按下的键帽实时点亮并对按键分区发光（左=紫、右=鳍蓝、双手=鲸粉） |
-| 🖱️ 托盘菜单 | 缩放 50% / 75% / 100% / 125%（同步改窗口大小）、透明度 100% / 85% / 70%、鼠标穿透开关、开机自启开关（`HKCU\Software\Microsoft\Windows\CurrentVersion\Run` / `LiliPet`）、退出；双击托盘图标把宠物提到最前 |
-| 🎨 图标 | 狸哩头像裁切 + 圆角渐变底板生成的多尺寸 `icon.ico`（16–256）与 PNG 图标 |
+| 鼠标移到窗口上 | 顶部细控制条滑出（布局切换 / 音效 / 按键统计 / 穿透锁定 / 置顶 / 设置） |
+| 点击齿轮 | 打开磨砂设置面板（皮肤 / 狸色 / 透明度 / 尺寸 / 音效 / 音量 / 四个开关） |
+| 按住顶部细条或机身背景拖动 | 移动窗口（任意位置可拖） |
+| `Ctrl+Alt+L` | 解锁穿透锁定（全局生效，穿透时也能用） |
 
-## 📁 目录结构
+设置（布局、皮肤、狸色、透明度、尺寸、音效、音量、是否显示按键统计）自动保存在本地 `localStorage`。
+
+## 目录结构
 
 ```
-lili-pet-rigged/
-├─ src/                         前端（纯静态，无打包器）
-│  ├─ index.html
-│  ├─ style.css                 磨砂玻璃键盘 & 舞台
-│  ├─ main.js                   关节姿态引擎（呼吸/打字/尾巴/耳朵/拖拽/Tauri 桥）
-│  └─ assets/
-│     ├─ parts_meta.json        画布尺寸 / 关节轴心 / z-order
-│     └─ parts/                 7 张全画布 RGBA 图层（1086×1448）
-│        ├─ tail.png            鲸尾（最底层，含髋部隐藏搭片）
-│        ├─ body.png            躯干 + 腿 + 短裤（领口/肩线含与头、手臂衔接的隐藏补面）
-│        ├─ ear_left.png        左鳍耳（在头发下层，含旋转护边）
-│        ├─ ear_right.png       右鳍耳
-│        ├─ head.png            头 + 头发 + 鲸鱼发卡
-│        ├─ arm_left.png        左臂（自肩关节，含袖子）
-│        └─ arm_right.png       右臂（自肩关节，含袖子）
-├─ src-tauri/
-│  ├─ Cargo.toml
-│  ├─ tauri.conf.json
-│  ├─ capabilities/default.json
-│  ├─ icons/                    icon.ico（16/24/32/48/64/128/256）+ 各尺寸 png
-│  └─ src/
-│     ├─ main.rs
-│     └─ lib.rs                 键盘钩子 / 托盘菜单 / 窗口缩放 / 开机自启 / 设置同步
-├─ .github/workflows/build-windows.yml   windows-latest 云端构建
-├─ build-windows.ps1            本机一键构建 + 打包
-└─ package.json                 仅依赖 @tauri-apps/cli
+lili-pet-rigged/                     # 仓库里的矩阵目录名保持不变，产物为 LiliKey
+├── index.html                       # 页面骨架（顶栏 / 键盘 / 鼠标面板 / 设置弹层）
+├── package.json                     # Vite + @tauri-apps/cli
+├── vite.config.js                   # 固定 1420 端口，构建到 dist/
+├── build-windows.ps1                # Windows 本地一键构建
+├── src/
+│   ├── main.js                      # 布局 / 实时高亮 / Web Audio 合成器 / 设置 / Tauri 桥
+│   ├── style.css                    # 磨砂玻璃、狸色变量、键帽下压与涟漪、游戏鼠标面板
+│   └── assets/
+│       ├── lili-full.png            # 全身立绘（由 parts/ 7 层合成，tools/gen_assets.py）
+│       ├── lili-bongo-idle.png      # 趴桌狸哩（来自 bongo 版）
+│       └── parts/                   # 1086×1448 原画关节图层（生成素材用）
+├── tools/gen_assets.py              # 生成 lili-full.png 与 LiliKey 图标
+└── src-tauri/
+    ├── Cargo.toml                   # package = "lili-key"，产物 lili-key.exe
+    ├── tauri.conf.json              # productName = LiliKey, identifier = com.fsskystudio.lilikey
+    ├── capabilities/default.json    # 窗口拖动权限
+    ├── icons/                       # 狸哩头像 + 键帽条图标（icon.ico 7 尺寸 / 多尺寸 PNG）
+    └── src/
+        ├── main.rs
+        ├── lib.rs                   # 托盘菜单、窗口缩放/定位、5 个 Tauri 命令、状态事件
+        ├── keymap.rs                # VK → DOM key code 映射 + 单元测试
+        ├── input_hook.rs            # WH_KEYBOARD_LL + WH_MOUSE_LL + Ctrl+Alt+L 解锁
+        └── autostart.rs             # 开机自启（HKCU Run 注册表项）
 ```
 
-## 🦴 关节轴心（全画布像素，`parts_meta.json` 同名）
+## Tauri 命令（Rust ↔ 前端）
 
-| 图层 | 轴心 (x, y) | 说明 | z 序（下→上） |
+| 命令 | 参数 | 返回 | 说明 |
 | --- | --- | --- | --- |
-| `tail` | 704, 652 | 髋部尾根 | 1 |
-| `body` | 538, 1438 | 脚底中心（呼吸拉伸轴） | 2 |
-| `ear_left` | 462, 168 | 左鳍耳根 | 3 |
-| `ear_right` | 622, 164 | 右鳍耳根 | 4 |
-| `head` | 534, 252 | 颈根 | 5 |
-| `arm_left` | 446, 292 | 左肩关节 | 6 |
-| `arm_right` | 655, 290 | 右肩关节 | 7 |
+| `get_app_state` | — | `{ clickThroughLocked, alwaysOnTop, autostart, scale }` | 当前状态快照 |
+| `set_ignore_cursor_events` | `{ ignore: bool }` | 状态快照 | 穿透锁定开关（同时更新托盘勾选并广播 `app-state`） |
+| `set_always_on_top` | `{ top: bool }` | 状态快照 | 置顶开关 |
+| `toggle_autostart` | — | 状态快照 | 切换开机自启并回读注册表真实状态 |
+| `set_window_scale` | `{ scale: 0.6–1.4 }` | 生效后的 scale | 按底部中心锚点缩放窗口 |
 
-> 左右均按**画面方向（观众视角）**命名：`arm_left` 在屏幕左侧，对应键盘左半区。
+后端事件：`key-event` `{ code, vk, pressed, isExtended }`、`mouse-event` `{ button, pressed, delta }`（`button` 为 `left` / `right` / `middle` / `x1` / `x2` / `wheel`）、`app-state`。
 
-## 🧵 图层是怎么拆出来的（Python）
+## 本地开发
 
-用 Python + Pillow + numpy + OpenCV 完成（`work/lili-pet-rigged-tools/build_parts.py`、`gen_icon.py`）：
-
-1. **只抠最外层纯白背景**：从四条边 flood-fill 与边界连通的近白像素（`min(R,G,B) ≥ 230` 且 `max-min ≤ 20`），白色短裤和皮肤高光 100% 不透明；**头发区（y<300）里被发丝围住的每一处近白空洞（≥3px，连发丝卷里的小白点）全部挖掉**，只保留真正的淡紫高光与发卡珠饰。
-2. **3px 边界带羽化 + 白底去色污染**：轮廓内 3px 带按「对白方向投影」求 alpha，并按 `C_fg = clip((C_obs − (1−α)·255) / max(α, 0.08), 0, 255)` 反解前景真色；α<0.08 的极淡边缘取最近实心像素色，全透明像素 RGB 也填最近实体色，深色壁纸上也无白边光晕（见 `docs/hair_closeup_dark.png` 发丝特写验收图）。
-3. **语义 + 几何分零件**：
-   - 头发（高饱和紫蓝）、衬衫（低饱和灰紫）、皮肤（R>B）颜色可分；鳍耳（G−R ≥ −15）与发丝（G−R ≤ −16）可分；
-   - 手臂沿「肩缝 → 腋窝间隙中线」折线切开（袖子随手臂）；
-   - 尾巴按蓝色连通域提取，并把抗锯齿淡边一并归给尾巴层，另在髋部补一片隐藏搭片藏在短裤后；
-   - 每个活动件都在接缝另一侧补了**隐藏补面**（领口后的衣领内衬、肩缝下 12px 渐隐补片、耳根旋转护边），小角度动作不会露洞、露底。
-4. 输出 7 张全画布 RGBA PNG + `parts_meta.json`，并渲染 `work/rigged_preview.png` 及极限姿势压力测试图做验收。
-
-## 🔨 构建
-
-### 本机（Windows）
-
-```powershell
-# 需要：Rust stable (x86_64-pc-windows-msvc) + Node.js 18+
-.\build-windows.ps1
-# 产物：
-#   dist\LiliPet_0.1.0_x64-setup.exe          NSIS 安装包（当前用户安装）
-#   dist\LiliPet-0.1.0-win64-portable.zip     绿色版（lili-pet.exe + README.md）
-```
-
-或手动：
+前置：Node.js 20+、Rust stable（MSVC 工具链）、WebView2 Runtime（Win10 1809+ / Win11 一般自带）。
 
 ```powershell
 npm install
-npm run tauri build
+npm run tauri dev      # 开发模式
+npm run dev            # 仅浏览器预览（DOM 键盘 + 点击键帽模拟，http://localhost:1420）
 ```
 
-### 云端（GitHub Actions）
+## 构建 Windows 安装包
 
-推送 tag `v*` 或手动触发 `.github/workflows/build-windows.yml`，在 `windows-latest` 上自动
-`npm install` → `npm run tauri build`，上传两个 artifact：
+本地一键构建（PowerShell）：
 
-* `LiliPet-windows-setup` → `LiliPet_<version>_x64-setup.exe`
-* `LiliPet-windows-portable` → `LiliPet-<version>-win64-portable.zip`
+```powershell
+.\build-windows.ps1
+```
 
-### 开发预览
+产物在 `release/`：`LiliKey_1.0.0_x64-setup.exe`（NSIS，当前用户安装）与 `LiliKey-1.0.0-win64-portable.zip`（`lili-key.exe` + README）。
 
-直接用浏览器打开 `src/index.html` 可看静态姿态与点击键帽测试动画（无 Tauri 时以 50% 缩放预览）。
+云端构建：推送到 `main` 触发仓库根的 `.github/workflows/build-windows.yml`，矩阵里的 `lili-pet-rigged` 任务会依次跑 `npm install` → `npm run build`（Vite）→ `cargo test`（keymap 单测）→ `npm run tauri build`，并把 `LiliKey_1.0.0_x64-setup.exe` 和 `LiliKey-1.0.0-win64-portable.zip` 上传为 `lili-pet-rigged-windows` artifact。
 
-## ⌨️ 按键分区（与 `src-tauri/src/lib.rs::key_side` 一致）
-
-* **both**：Space、Enter
-* **left**：` 1–5 Q W E R T A S D F G Z X C V B、Tab、CapsLock、左 Shift/Ctrl/Alt/Win、Esc
-* **right**：6–9 0 Y U I O P H J K L ; N M , . / - = [ ] \ ' ⌫、右 Shift/Ctrl/Alt/Win
-* 其余按键（F 区、方向键等）按 left 处理
-
-事件格式：`key-event` → `{ side: "left" | "right" | "both", vk: number, down: boolean }`
-
-## ⚙️ 托盘设置同步
-
-Rust 端持有 `PetSettings { scale, opacity, clickThrough, autostart }`：
-
-* 托盘菜单改动后立刻 `emit("pet-settings")`，前端收到后更新 CSS 缩放/透明度；
-* 缩放同时 `window.set_size(1086×scale, 1448×scale)`（逻辑像素）；
-* 鼠标穿透直接 `window.set_ignore_cursor_events(bool)`；
-* 开机自启调用 `reg add/delete HKCU\...\Run /v LiliPet`（`CREATE_NO_WINDOW`，不闪黑框），写后回读注册表确认勾选状态真实。
-* 前端启动时 `invoke("get_settings")` 拉取当前设置。
-
-## 💡 小贴士
-
-* 「鼠标穿透」打开后窗口对鼠标完全透明（点不到宠物也拖不动），键盘钩子仍然生效——想边打字边看狸哩敲键盘就开它，需要拖动时从托盘关掉即可。
-* 默认 50% 缩放（窗口 543×724），小屏笔记本刚好；100% / 125% 适合大屏当立绘摆件。
+> 安装包 / 绿色版均未代码签名，首次运行可能出现 SmartScreen 提示，点「更多信息 → 仍要运行」即可。

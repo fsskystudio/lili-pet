@@ -2,5 +2,5 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
 fn main() {
-    lili_pet_lib::run()
+    lili_key_lib::run()
 }

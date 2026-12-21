@@ -1,13 +1,13 @@
 [package]
-name = "lili-pet"
-version = "0.1.0"
-description = "狸哩原画关节版 Windows 桌面宠"
+name = "lili-key"
+version = "1.0.0"
+description = "LiliKey — 狸哩磨砂玻璃桌面悬浮键盘"
 authors = ["fsskystudio"]
 edition = "2021"
 rust-version = "1.77"
 
 [lib]
-name = "lili_pet_lib"
+name = "lili_key_lib"
 crate-type = ["staticlib", "cdylib", "rlib"]
 
 [build-dependencies]
@@ -21,8 +21,8 @@ serde_json = "1"
 [target.'cfg(windows)'.dependencies]
 windows-sys = { version = "0.59", features = [
   "Win32_Foundation",
-  "Win32_UI_WindowsAndMessaging",
   "Win32_System_LibraryLoader",
+  "Win32_UI_WindowsAndMessaging",
 ] }
 
 [profile.release]

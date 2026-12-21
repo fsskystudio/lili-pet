@@ -1,7 +1,7 @@
 {
   "$schema": "../gen/schemas/desktop-schema.json",
   "identifier": "default",
-  "description": "Capability for the Lili Pet main window",
+  "description": "Capability for the LiliKey main window",
   "windows": ["main"],
   "permissions": [
     "core:default",
