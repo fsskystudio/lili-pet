@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>狸哩桌宠 · Bongo Cat</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <div id="stage" aria-label="狸哩 Bongo Cat 桌宠">
+      <div id="pet">
+        <img class="sprite" data-pose="idle" alt="" draggable="false" />
+        <img class="sprite" data-pose="left" alt="" draggable="false" />
+        <img class="sprite" data-pose="right" alt="" draggable="false" />
+        <img class="sprite" data-pose="both" alt="" draggable="false" />
+      </div>
+      <div id="counter" class="hidden">
+        <span class="dot"></span>
+        <span id="key-count">0</span><span class="unit">keys</span>
+        <span class="sep"></span>
+        <span id="wpm">0</span><span class="unit">WPM</span>
+      </div>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

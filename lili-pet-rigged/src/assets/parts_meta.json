@@ -1,0 +1,90 @@
+{
+  "canvas": {
+    "width": 1086,
+    "height": 1448
+  },
+  "source": "attachments/2026-12-21/34083-0a33ee01fb34478ba5e0544d3a1db2ad.jpg",
+  "note": "All layers share the same 1086x1448 canvas. Stack at (0,0). left/right are screen (viewer) sides.",
+  "z_order_bottom_to_top": [
+    "tail",
+    "body",
+    "ear_left",
+    "ear_right",
+    "head",
+    "arm_left",
+    "arm_right"
+  ],
+  "pivots": {
+    "head": {
+      "x": 534,
+      "y": 252,
+      "label": "neck base"
+    },
+    "ear_left": {
+      "x": 462,
+      "y": 168,
+      "label": "left fin base"
+    },
+    "ear_right": {
+      "x": 622,
+      "y": 164,
+      "label": "right fin base"
+    },
+    "arm_left": {
+      "x": 446,
+      "y": 292,
+      "label": "left shoulder joint"
+    },
+    "arm_right": {
+      "x": 655,
+      "y": 290,
+      "label": "right shoulder joint"
+    },
+    "tail": {
+      "x": 704,
+      "y": 652,
+      "label": "hip / tail root"
+    }
+  },
+  "anchors": {
+    "feet_center": {
+      "x": 538,
+      "y": 1438
+    },
+    "figure_bbox": {
+      "x0": 172,
+      "y0": 0,
+      "x1": 926,
+      "y1": 1438
+    },
+    "head_box": {
+      "x0": 380,
+      "y0": 0,
+      "x1": 714,
+      "y1": 285
+    }
+  },
+  "parts": {
+    "tail": {
+      "file": "src/assets/parts/tail.png"
+    },
+    "body": {
+      "file": "src/assets/parts/body.png"
+    },
+    "ear_left": {
+      "file": "src/assets/parts/ear_left.png"
+    },
+    "ear_right": {
+      "file": "src/assets/parts/ear_right.png"
+    },
+    "head": {
+      "file": "src/assets/parts/head.png"
+    },
+    "arm_left": {
+      "file": "src/assets/parts/arm_left.png"
+    },
+    "arm_right": {
+      "file": "src/assets/parts/arm_right.png"
+    }
+  }
+}

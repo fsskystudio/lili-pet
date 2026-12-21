@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>狸哩桌宠 · Lili Pet</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div id="stage" aria-label="狸哩桌面宠物">
+      <!-- z-order bottom -> top (matches src/assets/parts_meta.json) -->
+      <img class="part" id="tail"      src="assets/parts/tail.png"      alt="" draggable="false" />
+      <img class="part" id="body"      src="assets/parts/body.png"      alt="" draggable="false" />
+      <img class="part" id="ear_left"  src="assets/parts/ear_left.png"  alt="" draggable="false" />
+      <img class="part" id="ear_right" src="assets/parts/ear_right.png" alt="" draggable="false" />
+      <img class="part" id="head"      src="assets/parts/head.png"      alt="" draggable="false" />
+      <img class="part" id="arm_left"  src="assets/parts/arm_left.png"  alt="" draggable="false" />
+      <img class="part" id="arm_right" src="assets/parts/arm_right.png" alt="" draggable="false" />
+
+      <!-- frosted-glass mini keyboard in front of her feet; keys light up as you type -->
+      <div id="kb" aria-hidden="true"></div>
+    </div>
+    <script type="module" src="main.js"></script>
+  </body>
+</html>

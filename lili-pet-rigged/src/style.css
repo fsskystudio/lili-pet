@@ -1,0 +1,164 @@
+:root {
+  --s: 0.5;
+  --lili-lav: #a78bfa;
+  --lili-fin: #7cc4ff;
+  --lili-whale: #f0abfc;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  background: transparent !important;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+body {
+  cursor: grab;
+}
+
+body:active {
+  cursor: grabbing;
+}
+
+#stage {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1086px;
+  height: 1448px;
+  transform-origin: 0 0;
+  transform: scale(var(--s));
+  visibility: hidden; /* revealed once every layer is decoded */
+}
+
+#stage.ready {
+  visibility: visible;
+}
+
+.part {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1086px;
+  height: 1448px;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+  will-change: transform;
+  transform-origin: 50% 50%;
+}
+
+/* ------------------------------------------------------------------ */
+/* Frosted-glass mini keyboard                                         */
+/* ------------------------------------------------------------------ */
+#kb {
+  position: absolute;
+  left: 50%;
+  bottom: 18px;
+  transform: translateX(-50%);
+  padding: 16px 18px 18px;
+  border-radius: 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: center;
+  pointer-events: none;
+  background: linear-gradient(
+    158deg,
+    rgba(200, 186, 255, 0.34) 0%,
+    rgba(140, 124, 224, 0.2) 46%,
+    rgba(96, 82, 186, 0.16) 100%
+  );
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
+  backdrop-filter: blur(14px) saturate(150%);
+  border: 1px solid rgba(255, 255, 255, 0.46);
+  box-shadow:
+    0 14px 34px rgba(34, 20, 88, 0.38),
+    0 2px 6px rgba(34, 20, 88, 0.22),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.62),
+    inset 0 -10px 20px rgba(88, 68, 172, 0.18);
+}
+
+.kb-row {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+}
+
+.key {
+  width: 52px;
+  height: 46px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "Segoe UI Variable Text", "Segoe UI", "Microsoft YaHei UI", system-ui, sans-serif;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1;
+  color: rgba(62, 50, 124, 0.84);
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.55);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.4) 0%, rgba(255, 255, 255, 0.16) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.7),
+    inset 0 -2px 0 rgba(84, 64, 158, 0.2),
+    0 2px 4px rgba(34, 20, 88, 0.2);
+  transition:
+    transform 70ms ease,
+    background 90ms ease,
+    box-shadow 90ms ease,
+    color 90ms ease;
+  will-change: transform;
+}
+
+.key.med {
+  width: 70px;
+  font-size: 15px;
+}
+
+.key.wide {
+  width: 196px;
+  font-size: 15px;
+}
+
+.key.pressed {
+  transform: translateY(2px) scale(0.94);
+  color: #fff;
+  text-shadow: 0 1px 2px rgba(40, 20, 90, 0.45);
+}
+
+.key.pressed.side-left {
+  background: linear-gradient(180deg, #c3aaff 0%, #8d6df2 100%);
+  box-shadow:
+    0 0 18px rgba(158, 127, 255, 0.95),
+    0 0 4px rgba(190, 168, 255, 1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.72),
+    inset 0 -2px 0 rgba(62, 34, 150, 0.55);
+}
+
+.key.pressed.side-right {
+  background: linear-gradient(180deg, #9bd6ff 0%, #5fa9f6 100%);
+  box-shadow:
+    0 0 18px rgba(112, 190, 255, 0.95),
+    0 0 4px rgba(168, 220, 255, 1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.72),
+    inset 0 -2px 0 rgba(28, 70, 150, 0.55);
+}
+
+.key.pressed.side-both {
+  background: linear-gradient(180deg, #f7b2f0 0%, #c67df3 100%);
+  box-shadow:
+    0 0 20px rgba(240, 150, 255, 0.95),
+    0 0 5px rgba(255, 200, 250, 1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.72),
+    inset 0 -2px 0 rgba(120, 40, 140, 0.55);
+}

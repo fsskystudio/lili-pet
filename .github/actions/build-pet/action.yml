@@ -1,0 +1,114 @@
+name: Build Lili Pet (Windows)
+description: >-
+  Build one Lili desktop pet subproject on Windows: npm install, cargo test,
+  Tauri NSIS bundle, then collect the *-setup.exe installer and a portable
+  zip into out/<subdir>/.
+
+inputs:
+  subdir:
+    description: Subproject folder to build (lili-pet-rigged or lili-pet-bongo)
+    required: true
+
+runs:
+  using: composite
+  steps:
+    - name: Setup Node.js 20
+      uses: actions/setup-node@v4
+      with:
+        node-version: '20'
+
+    - name: Setup Rust (stable, x86_64-pc-windows-msvc)
+      uses: dtolnay/rust-toolchain@stable
+      with:
+        targets: x86_64-pc-windows-msvc
+
+    - name: Cache Rust build
+      uses: Swatinem/rust-cache@v2
+      with:
+        workspaces: ${{ inputs.subdir }}/src-tauri -> target
+        key: ${{ inputs.subdir }}
+
+    - name: npm install
+      shell: pwsh
+      run: |
+        $ErrorActionPreference = 'Stop'
+        Set-Location (Join-Path $env:GITHUB_WORKSPACE '${{ inputs.subdir }}')
+        npm install --no-audit --no-fund
+        if ($LASTEXITCODE -ne 0) { throw "npm install failed ($LASTEXITCODE)" }
+
+    - name: Build Vite frontend (only projects with vite.config.js)
+      shell: pwsh
+      run: |
+        $ErrorActionPreference = 'Stop'
+        Set-Location (Join-Path $env:GITHUB_WORKSPACE '${{ inputs.subdir }}')
+        if (Test-Path 'vite.config.js') {
+          npm run build
+          if ($LASTEXITCODE -ne 0) { throw "frontend build failed ($LASTEXITCODE)" }
+        }
+
+    - name: cargo test (src-tauri)
+      shell: pwsh
+      run: |
+        $ErrorActionPreference = 'Stop'
+        Set-Location (Join-Path $env:GITHUB_WORKSPACE '${{ inputs.subdir }}/src-tauri')
+        cargo test
+        if ($LASTEXITCODE -ne 0) { throw "cargo test failed ($LASTEXITCODE)" }
+
+    - name: npm run tauri build (NSIS installer + exe)
+      shell: pwsh
+      run: |
+        $ErrorActionPreference = 'Stop'
+        Set-Location (Join-Path $env:GITHUB_WORKSPACE '${{ inputs.subdir }}')
+        npm run tauri build
+        if ($LASTEXITCODE -ne 0) { throw "tauri build failed ($LASTEXITCODE)" }
+
+    - name: Collect installer and portable zip
+      shell: pwsh
+      run: |
+        $ErrorActionPreference = 'Stop'
+        $subdir = '${{ inputs.subdir }}'
+        $root = Join-Path $env:GITHUB_WORKSPACE $subdir
+        $conf = Get-Content (Join-Path $root 'src-tauri/tauri.conf.json') -Raw | ConvertFrom-Json
+        $product = $conf.productName
+        $version = $conf.version
+        $out = Join-Path $env:GITHUB_WORKSPACE "out/$subdir"
+        New-Item -ItemType Directory -Force -Path $out | Out-Null
+
+        # ---- built exe: prefer the Cargo package name, else largest non build-script exe
+        $release = Join-Path $root 'src-tauri/target/release'
+        $exes = @(Get-ChildItem -Path $release -Filter '*.exe' -File |
+          Where-Object { $_.Name -notmatch 'build-script|build_script' })
+        if ($exes.Count -eq 0) { throw "No built exe found in $release" }
+        $cargoName = (Select-String -Path (Join-Path $root 'src-tauri/Cargo.toml') -Pattern '^name\s*=\s*"([^"]+)"' |
+          Select-Object -First 1).Matches[0].Groups[1].Value
+        $exe = $exes | Where-Object { $_.BaseName -eq $cargoName } | Select-Object -First 1
+        if (-not $exe) { $exe = $exes | Sort-Object Length -Descending | Select-Object -First 1 }
+        Write-Host "Built exe: $($exe.FullName) ($($exe.Length) bytes)"
+        if ($exe.Length -lt 100000) { throw "Built exe looks too small: $($exe.Length) bytes" }
+
+        # ---- NSIS installer
+        $nsisDir = Join-Path $release 'bundle/nsis'
+        $setup = Get-ChildItem -Path $nsisDir -Filter '*setup.exe' -ErrorAction SilentlyContinue |
+          Sort-Object LastWriteTime -Descending | Select-Object -First 1
+        if (-not $setup) { throw "NSIS *-setup.exe not found in $nsisDir" }
+        $setupOut = Join-Path $out $setup.Name
+        Copy-Item $setup.FullName $setupOut -Force
+        Write-Host "Installer: $setupOut ($((Get-Item $setupOut).Length) bytes)"
+
+        # ---- portable zip: built exe + any release DLLs + README
+        $stage = Join-Path $env:RUNNER_TEMP "portable-$subdir"
+        if (Test-Path $stage) { Remove-Item $stage -Recurse -Force }
+        New-Item -ItemType Directory -Force -Path $stage | Out-Null
+        Copy-Item $exe.FullName (Join-Path $stage $exe.Name)
+        Get-ChildItem -Path $release -Filter '*.dll' -File -ErrorAction SilentlyContinue |
+          ForEach-Object { Copy-Item $_.FullName (Join-Path $stage $_.Name) }
+        $readme = Join-Path $root 'README.md'
+        if (Test-Path $readme) { Copy-Item $readme (Join-Path $stage 'README.md') }
+        $zip = Join-Path $out "$product-$version-win64-portable.zip"
+        if (Test-Path $zip) { Remove-Item $zip -Force }
+        Compress-Archive -Path (Join-Path $stage '*') -DestinationPath $zip -CompressionLevel Optimal
+        Remove-Item $stage -Recurse -Force
+        Write-Host "Portable zip: $zip ($((Get-Item $zip).Length) bytes)"
+
+        Write-Host '--- collected artifacts ---'
+        Get-ChildItem $out -File | Format-Table Name, Length -AutoSize

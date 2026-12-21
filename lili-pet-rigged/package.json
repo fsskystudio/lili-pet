@@ -1,0 +1,13 @@
+{
+  "name": "lili-pet",
+  "private": true,
+  "version": "0.1.0",
+  "description": "狸哩原画关节版 Windows 桌面宠 (Lili Pet — stand rigged desktop pet)",
+  "scripts": {
+    "tauri": "tauri",
+    "build": "tauri build"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.1.0"
+  }
+}
